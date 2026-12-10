@@ -85,5 +85,11 @@ class TestGetFireGdpYearData(unittest.TestCase):
         self.assertEqual(data, [[2004, 14437.5351, 1957751.20],
                                 [2005, 18253.5232, 2170584.50]])
 
+    def test_country_not_in_gdp_file(self):
+        # Holy See is in the CO2 file but not in the GDP file
+        data = fire_gdp.get_fire_gdp_year_data(CO2_FILE, GDP_FILE,
+                                               "Holy See")
+        self.assertEqual(data, [])
+
 if __name__ == '__main__':
     unittest.main()

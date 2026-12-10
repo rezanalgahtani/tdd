@@ -39,6 +39,8 @@ def get_fire_gdp_year_data(co2_file, gdp_file, country):
     gdp_header, gdp_rows = get_data(gdp_file, query_column=0,
                                     query_value=country,
                                     return_header=True)
+    if len(gdp_rows) == 0:
+        return []
     gdp_row = gdp_rows[0]
     fires_index = get_column_index(co2_header, 'Forest fires')
 
