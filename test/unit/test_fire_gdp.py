@@ -6,6 +6,20 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
 import fire_gdp  # noqa: E402
 
 
+DATA_DIR = os.path.join(os.path.dirname(__file__), '..', 'data')
+CO2_FILE = os.path.join(DATA_DIR, 'co2_test.csv')
+GDP_FILE = os.path.join(DATA_DIR, 'gdp_test.csv')
+
+
+class TestGetData(unittest.TestCase):
+
+    def test_all_rows(self):
+        rows = fire_gdp.get_data(CO2_FILE)
+        self.assertEqual(len(rows), 7)
+        self.assertEqual(rows[0][0], 'Brazil')
+        self.assertEqual(rows[0][1], '1990')
+
+
 class TestGetColumnIndex(unittest.TestCase):
 
     def test_name_present(self):
