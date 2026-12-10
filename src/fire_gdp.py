@@ -5,13 +5,16 @@ def get_data(file_name,
              query_column=None,
              query_value=None,
              return_header=False):
-    """Return the rows of a CSV file, without the header."""
+    """Return the rows of a CSV file, without the header.
+    If query_column and query_value are given, return only the rows
+    where the value in query_column equals query_value."""
     rows = []
     with open(file_name, 'r') as f:
         reader = csv.reader(f)
         header = next(reader)
         for row in reader:
-            rows.append(row)
+            if query_column is None or row[query_column] == query_value:
+                rows.append(row)
     return rows
 
 

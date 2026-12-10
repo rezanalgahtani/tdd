@@ -19,6 +19,17 @@ class TestGetData(unittest.TestCase):
         self.assertEqual(rows[0][0], 'Brazil')
         self.assertEqual(rows[0][1], '1990')
 
+    def test_query(self):
+        rows = fire_gdp.get_data(CO2_FILE, query_column=0,
+                                 query_value="Brazil")
+        self.assertEqual(len(rows), 4)
+        for row in rows:
+            self.assertEqual(row[0], "Brazil")
+
+    def test_query_no_match(self):
+        rows = fire_gdp.get_data(CO2_FILE, query_column=0,
+                                 query_value="Not A Country")
+        self.assertEqual(rows, [])
 
 class TestGetColumnIndex(unittest.TestCase):
 
