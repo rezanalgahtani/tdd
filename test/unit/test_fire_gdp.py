@@ -30,6 +30,11 @@ class TestGetData(unittest.TestCase):
         rows = fire_gdp.get_data(CO2_FILE, query_column=0,
                                  query_value="Not A Country")
         self.assertEqual(rows, [])
+    def test_query_name_with_comma(self):
+        rows = fire_gdp.get_data(CO2_FILE, query_column=0,
+                                 query_value="China, Hong Kong SAR")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][1], "1990")
 
 class TestGetColumnIndex(unittest.TestCase):
 
