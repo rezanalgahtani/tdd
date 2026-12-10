@@ -71,5 +71,11 @@ class TestGetFireGdpYearData(unittest.TestCase):
                                 [2005, 18253.5232, 2170584.50],
                                 [2006, 8342.4547, 2409449.90]])
 
+    def test_skip_empty_fires(self):
+        # San Marino has no forest fire value for 2007
+        data = fire_gdp.get_fire_gdp_year_data(CO2_FILE, GDP_FILE,
+                                               "San Marino")
+        self.assertEqual(data, [])
+
 if __name__ == '__main__':
     unittest.main()

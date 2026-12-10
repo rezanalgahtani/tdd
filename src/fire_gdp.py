@@ -48,7 +48,7 @@ def get_fire_gdp_year_data(co2_file, gdp_file, country):
         year_index = get_column_index(gdp_header, year)
         fires = row[fires_index]
         gdp = gdp_row[year_index]
-        if gdp == '':
+        if fires == '' or gdp == '':
             continue
         data.append([int(year), float(fires), float(gdp)])
     return data
