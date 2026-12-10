@@ -12,6 +12,10 @@ class TestGetColumnIndex(unittest.TestCase):
         header = ['Area', 'Year', 'Forest fires']
         self.assertEqual(fire_gdp.get_column_index(header, 'Year'), 1)
 
+    def test_name_absent(self):
+        header = ['Area', 'Year', 'Forest fires']
+        self.assertIsNone(fire_gdp.get_column_index(header, 'GDP'))
+
 
 if __name__ == '__main__':
     unittest.main()
