@@ -1,13 +1,17 @@
 import os
 import sys
 import unittest
-import fire_gdp 
+
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
+import fire_gdp  # noqa: E402
 
 
 class TestGetColumnIndex(unittest.TestCase):
 
     def test_name_present(self):
-        pass
+        header = ['Area', 'Year', 'Forest fires']
+        self.assertEqual(fire_gdp.get_column_index(header, 'Year'), 1)
+
 
 if __name__ == '__main__':
     unittest.main()

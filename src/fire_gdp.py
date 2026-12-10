@@ -4,10 +4,11 @@ def get_data(file_name,
              return_header=False):
     pass
 
+
 def get_column_index(header, column_name):
-    pass
+    """Return the position of column_name in header."""
+    return header.index(column_name)
 
 
 def get_fire_gdp_year_data(co2_file, gdp_file, country):
     pass
-
