@@ -16,6 +16,9 @@ class TestGetColumnIndex(unittest.TestCase):
         header = ['Area', 'Year', 'Forest fires']
         self.assertIsNone(fire_gdp.get_column_index(header, 'GDP'))
 
+    def test_empty_header(self):
+        self.assertIsNone(fire_gdp.get_column_index([], 'Year'))
+
 
 if __name__ == '__main__':
     unittest.main()
