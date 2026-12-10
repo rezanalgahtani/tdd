@@ -32,11 +32,13 @@ class TestGetData(unittest.TestCase):
         rows = fire_gdp.get_data(CO2_FILE, query_column=0,
                                  query_value="Not A Country")
         self.assertEqual(rows, [])
+
     def test_query_name_with_comma(self):
         rows = fire_gdp.get_data(CO2_FILE, query_column=0,
                                  query_value="China, Hong Kong SAR")
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0][1], "1990")
+
     def test_return_header(self):
         header, rows = fire_gdp.get_data(GDP_FILE, query_column=0,
                                          query_value="Brazil",
@@ -45,6 +47,7 @@ class TestGetData(unittest.TestCase):
         self.assertEqual(header[56], "2005")
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0][56], "2170584.50")
+
 
 class TestGetColumnIndex(unittest.TestCase):
 
@@ -90,6 +93,7 @@ class TestGetFireGdpYearData(unittest.TestCase):
         data = fire_gdp.get_fire_gdp_year_data(CO2_FILE, GDP_FILE,
                                                "Holy See")
         self.assertEqual(data, [])
+
 
 if __name__ == '__main__':
     unittest.main()
