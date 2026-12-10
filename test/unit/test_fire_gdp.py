@@ -9,6 +9,8 @@ import fire_gdp  # noqa: E402
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', 'data')
 CO2_FILE = os.path.join(DATA_DIR, 'co2_test.csv')
 GDP_FILE = os.path.join(DATA_DIR, 'gdp_test.csv')
+# Only the 2004 and 2005 columns of the real GDP file
+GDP_TWO_YEARS_FILE = os.path.join(DATA_DIR, 'gdp_two_years.csv')
 
 
 class TestGetData(unittest.TestCase):
@@ -76,6 +78,12 @@ class TestGetFireGdpYearData(unittest.TestCase):
         data = fire_gdp.get_fire_gdp_year_data(CO2_FILE, GDP_FILE,
                                                "San Marino")
         self.assertEqual(data, [])
+
+    def test_skip_year_not_in_gdp_header(self):
+        data = fire_gdp.get_fire_gdp_year_data(CO2_FILE, GDP_TWO_YEARS_FILE,
+                                               "Brazil")
+        self.assertEqual(data, [[2004, 14437.5351, 1957751.20],
+                                [2005, 18253.5232, 2170584.50]])
 
 if __name__ == '__main__':
     unittest.main()
