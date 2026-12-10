@@ -64,5 +64,12 @@ class TestGetFireGdpYearData(unittest.TestCase):
         data = fire_gdp.get_fire_gdp_year_data(CO2_FILE, GDP_FILE, "Brazil")
         self.assertIn([2005, 18253.5232, 2170584.50], data)
 
+    def test_skip_empty_gdp(self):
+        # Brazil has no GDP value for 1990, so 1990 is skipped
+        data = fire_gdp.get_fire_gdp_year_data(CO2_FILE, GDP_FILE, "Brazil")
+        self.assertEqual(data, [[2004, 14437.5351, 1957751.20],
+                                [2005, 18253.5232, 2170584.50],
+                                [2006, 8342.4547, 2409449.90]])
+
 if __name__ == '__main__':
     unittest.main()
