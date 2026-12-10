@@ -35,6 +35,14 @@ class TestGetData(unittest.TestCase):
                                  query_value="China, Hong Kong SAR")
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0][1], "1990")
+    def test_return_header(self):
+        header, rows = fire_gdp.get_data(GDP_FILE, query_column=0,
+                                         query_value="Brazil",
+                                         return_header=True)
+        self.assertEqual(header[0], "Country")
+        self.assertEqual(header[56], "2005")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][56], "2170584.50")
 
 class TestGetColumnIndex(unittest.TestCase):
 

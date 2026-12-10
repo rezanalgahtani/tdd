@@ -7,7 +7,8 @@ def get_data(file_name,
              return_header=False):
     """Return the rows of a CSV file, without the header.
     If query_column and query_value are given, return only the rows
-    where the value in query_column equals query_value."""
+    where the value in query_column equals query_value.
+    If return_header is True, return (header, rows)."""
     rows = []
     with open(file_name, 'r') as f:
         reader = csv.reader(f)
@@ -15,6 +16,8 @@ def get_data(file_name,
         for row in reader:
             if query_column is None or row[query_column] == query_value:
                 rows.append(row)
+    if return_header:
+        return header, rows
     return rows
 
 
