@@ -58,5 +58,11 @@ class TestGetColumnIndex(unittest.TestCase):
         self.assertIsNone(fire_gdp.get_column_index([], 'Year'))
 
 
+class TestGetFireGdpYearData(unittest.TestCase):
+
+    def test_brazil_2005(self):
+        data = fire_gdp.get_fire_gdp_year_data(CO2_FILE, GDP_FILE, "Brazil")
+        self.assertIn([2005, 18253.5232, 2170584.50], data)
+
 if __name__ == '__main__':
     unittest.main()

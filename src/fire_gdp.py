@@ -31,4 +31,24 @@ def get_column_index(header, column_name):
 
 
 def get_fire_gdp_year_data(co2_file, gdp_file, country):
-    pass
+    """Return a list of [year, forest_fires, gdp] for one country,
+    matching the years in the CO2 file and the GDP file."""
+    co2_header, co2_rows = get_data(co2_file, query_column=0,
+                                    query_value=country,
+                                    return_header=True)
+    gdp_header, gdp_rows = get_data(gdp_file, query_column=0,
+                                    query_value=country,
+                                    return_header=True)
+    gdp_row = gdp_rows[0]
+    fires_index = get_column_index(co2_header, 'Forest fires')
+
+    data = []
+    for row in co2_rows:
+        year = row[1]
+        year_index = get_column_index(gdp_header, year)
+        fires = row[fires_index]
+        gdp = gdp_row[year_index]
+        if gdp == '':
+            continue
+        data.append([int(year), float(fires), float(gdp)])
+    return data
